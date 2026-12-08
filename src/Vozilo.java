@@ -1,19 +1,22 @@
 public class Vozilo {
-    private int registracijskiBroj;
+    private String registracijskiBroj;
     private String marka;
     private int godinaProizvodnje;
 
-    public Vozilo(int registracijskiBroj, int godinaProizvodnje, String marka) throws NeispravniPodatciException {
-        this.registracijskiBroj = registracijskiBroj;
-        this.godinaProizvodnje = godinaProizvodnje;
-        this.marka = marka;
+    public Vozilo(String registracijskiBroj, int godinaProizvodnje, String marka) throws NeispravniPodatciException {
+        setRegistracijskiBroj(registracijskiBroj);
+        setGodinaProizvodnje(godinaProizvodnje);
+        setMarka(marka);
     }
 
-    public int getRegistracijskiBroj() {
+    public String getRegistracijskiBroj() {
         return registracijskiBroj;
     }
 
-    public void setRegistracijskiBroj(int registracijskiBroj) {
+    public void setRegistracijskiBroj(String registracijskiBroj) throws NeispravniPodatciException {
+        if(registracijskiBroj.isEmpty()){
+            throw new NeispravniPodatciException("Registracijska oznaka ne može biti prazna");
+        }
         this.registracijskiBroj = registracijskiBroj;
     }
 
@@ -21,7 +24,10 @@ public class Vozilo {
         return marka;
     }
 
-    public void setMarka(String marka) {
+    public void setMarka(String marka) throws NeispravniPodatciException {
+        if(marka.isEmpty()){
+            throw new NeispravniPodatciException("Marka vozila ne može biti prazna");
+        }
         this.marka = marka;
     }
 
@@ -29,7 +35,7 @@ public class Vozilo {
         return godinaProizvodnje;
     }
 
-    public void setGodinaProizvodnje(int godinaProizvodnje) {
+    public void setGodinaProizvodnje(int godinaProizvodnje) throws NeispravniPodatciException {
         if(godinaProizvodnje > 2026 || godinaProizvodnje < 1886){
             throw new NeispravniPodatciException("Neispravna godina proizvodnje");
         }
@@ -37,7 +43,7 @@ public class Vozilo {
     }
 
 
-    public String prikaziPodatke() {
-        return "Vozilo : "+"\nMarka: "+marka+"\nRegistracijski broj : "+registracijskiBroj+"\nGodina Proizvodnje: "+godinaProizvodnje;
+    public void rikaziPodatke() {
+        System.out.println("Vozilo : "+"\nMarka: "+marka+"\nRegistracijski broj : "+registracijskiBroj+"\nGodina Proizvodnje: "+godinaProizvodnje);
     }
 }
