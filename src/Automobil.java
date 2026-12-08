@@ -22,4 +22,8 @@ public class Automobil extends Vozilo{
         super.prikaziPodatke();
         System.out.println("Broj vrata : "+brojVrata);
     }
+
+    public String zaDatoteku(){
+        return "AUTOMOBIL;"+getRegistracijskiBroj()+";"+getMarka()+";"+getGodinaProizvodnje()+";"+getBrojVrata();
+    }
 }

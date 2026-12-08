@@ -23,4 +23,8 @@ public class Motocikl extends Vozilo{
         super.prikaziPodatke();
         System.out.println("Tip motora : "+tipMotora);
     }
+
+    public String zaDatoteku(){
+        return "MOTOCIKL;"+getRegistracijskiBroj()+";"+getMarka()+";"+getGodinaProizvodnje()+";"+getTipMotora();
+    }
 }

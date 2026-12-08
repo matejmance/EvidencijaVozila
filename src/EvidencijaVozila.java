@@ -1,3 +1,6 @@
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,5 +24,12 @@ public class EvidencijaVozila {
         }
     }
 
+    public void spremiUdatoteku(String datoteka) throws IOException {
+        try(PrintWriter pw = new PrintWriter(new FileWriter(datoteka))){
+            for(Vozilo v : vozila){
+                pw.println(v.zaDatoteku());
+            }
+        }
+    }
 
 }

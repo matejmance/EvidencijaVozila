@@ -14,7 +14,7 @@ public class Vozilo {
     }
 
     public void setRegistracijskiBroj(String registracijskiBroj) throws NeispravniPodatciException {
-        if(registracijskiBroj.isBlank()){
+        if(registracijskiBroj == null || registracijskiBroj.isBlank()){
             throw new NeispravniPodatciException("Registracijska oznaka ne može biti prazna");
         }
         this.registracijskiBroj = registracijskiBroj;
@@ -25,7 +25,7 @@ public class Vozilo {
     }
 
     public void setMarka(String marka) throws NeispravniPodatciException {
-        if(marka.isBlank()){
+        if(marka == null || marka.isBlank()){
             throw new NeispravniPodatciException("Marka vozila ne može biti prazna");
         }
         this.marka = marka;
@@ -45,5 +45,9 @@ public class Vozilo {
 
     public void prikaziPodatke() {
         System.out.println("Vozilo : "+"\nMarka: "+marka+"\nRegistracijski broj : "+registracijskiBroj+"\nGodina Proizvodnje: "+godinaProizvodnje);
+    }
+
+    public String zaDatoteku(){
+        return "VOZILO;"+registracijskiBroj+";"+marka+";"+godinaProizvodnje;
     }
 }
