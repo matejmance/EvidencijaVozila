@@ -11,7 +11,7 @@ public class Automobil extends Vozilo{
     }
 
     public void setBrojVrata(int brojVrata) throws NeispravniPodatciException {
-        if(brojVrata < 3 || brojVrata > 5){
+        if(brojVrata < 2 || brojVrata > 5){
             throw new NeispravniPodatciException("Neispravan broj vrata");
         }
         this.brojVrata = brojVrata;

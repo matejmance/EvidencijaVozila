@@ -6,14 +6,15 @@ public class Motocikl extends Vozilo{
         setTipMotora(tipMotora);
     }
 
-    public String getTipMotora() throws NeispravniPodatciException {
-        if(tipMotora.isBlank()){
-            throw new NeispravniPodatciException("Tip motora ne može biti prazan");
-        }
+    public String getTipMotora()  {
+
         return tipMotora;
     }
 
-    public void setTipMotora(String tipMotora) {
+    public void setTipMotora(String tipMotora) throws NeispravniPodatciException {
+        if(tipMotora == null || tipMotora.isBlank()){
+            throw new NeispravniPodatciException("Tip motora ne može biti prazan");
+        }
         this.tipMotora = tipMotora;
     }
 
