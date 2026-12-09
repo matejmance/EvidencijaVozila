@@ -24,7 +24,7 @@ public class Main {
 
         try{
             evidencijaVozila.dodajVozilo(new Automobil("ZG-1010-HF","Renault", 2029, 5));
-        } catch (NeispravniPodatciException | ArrayIndexOutOfBoundsException e) {
+        } catch (NeispravniPodatciException e) {
             System.out.println("Greška : " + e.getMessage());
         }
 
