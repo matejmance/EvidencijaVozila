@@ -5,13 +5,13 @@ import java.util.List;
 public class EvidencijaVozila {
     private List<Vozilo> vozila = new ArrayList<>();
 
-    public void dodajVozilo(Vozilo vozilo){
+    public void dodajVozilo(Vozilo vozilo) throws NeispravniPodatciException {
         if(vozilo == null){
             return;
         }
         for(Vozilo v : vozila){
             if(v.getRegistracijskiBroj().equals(vozilo.getRegistracijskiBroj())){
-                return;
+                throw new NeispravniPodatciException("Vozilo već postoji na listi");
             }
         }
         vozila.add(vozilo);

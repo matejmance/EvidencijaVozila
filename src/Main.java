@@ -17,6 +17,12 @@ public class Main {
         }
 
         try{
+            evidencijaVozila.dodajVozilo(new Automobil("ZG-12345-HF","RENAULT", 2021, 7));
+        } catch (NeispravniPodatciException e) {
+            System.out.println(e.getMessage());
+        }
+
+        try{
             evidencijaVozila.dodajVozilo(new Automobil("ZG-1010-HF","Renault", 2029, 5));
         } catch (NeispravniPodatciException | ArrayIndexOutOfBoundsException | NumberFormatException e) {
             System.out.println("Greška : " + e.getMessage());
