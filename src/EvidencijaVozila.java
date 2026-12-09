@@ -6,9 +6,15 @@ public class EvidencijaVozila {
     private List<Vozilo> vozila = new ArrayList<>();
 
     public void dodajVozilo(Vozilo vozilo){
-        if(vozilo != null){
-            vozila.add(vozilo);
+        if(vozilo == null){
+            return;
         }
+        for(Vozilo v : vozila){
+            if(v.getRegistracijskiBroj().equals(vozilo.getRegistracijskiBroj())){
+                return;
+            }
+        }
+        vozila.add(vozilo);
     }
 
     public List<Vozilo> getVozila() {
