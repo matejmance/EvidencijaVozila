@@ -1,8 +1,8 @@
 public class Motocikl extends Vozilo{
     private String tipMotora;
 
-    public Motocikl(String registracijskiBroj, int godinaProizvodnje, String marka, String tipMotora) throws NeispravniPodatciException {
-        super(registracijskiBroj, godinaProizvodnje, marka);
+    public Motocikl(String registracijskiBroj, String marka, int godinaProizvodnje, String tipMotora) throws NeispravniPodatciException {
+        super(registracijskiBroj, marka, godinaProizvodnje);
         setTipMotora(tipMotora);
     }
 

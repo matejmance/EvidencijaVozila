@@ -3,7 +3,7 @@ public class Vozilo {
     private String marka;
     private int godinaProizvodnje;
 
-    public Vozilo(String registracijskiBroj, int godinaProizvodnje, String marka) throws NeispravniPodatciException {
+    public Vozilo(String registracijskiBroj, String marka, int godinaProizvodnje) throws NeispravniPodatciException {
         setRegistracijskiBroj(registracijskiBroj);
         setGodinaProizvodnje(godinaProizvodnje);
         setMarka(marka);

@@ -1,8 +1,8 @@
 public class Automobil extends Vozilo{
     private int brojVrata;
 
-    public Automobil(String registracijskiBroj, int godinaProizvodnje, String marka, int brojVrata) throws NeispravniPodatciException {
-        super(registracijskiBroj, godinaProizvodnje, marka);
+    public Automobil(String registracijskiBroj, String marka, int godinaProizvodnje, int brojVrata) throws NeispravniPodatciException {
+        super(registracijskiBroj, marka, godinaProizvodnje);
         setBrojVrata(brojVrata);
     }
 
